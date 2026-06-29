@@ -5,7 +5,19 @@ const port = 3000;
 
 app.use(cors());
 app.use(express.json());
-
+app.get('/', (req, res) => {
+    res.json({ 
+        message: 'Welcome to SovSwift API',
+        endpoints: {
+            health: '/api/health',
+            user: '/api/user/:phone',
+            send: 'POST /api/send',
+            transactions: '/api/transactions'
+        },
+        status: 'running',
+        version: '1.0.0'
+    });
+});
 // Mock user data
 const users = [
     { id: 1, name: 'Elvis Mogere', phone: '0715 123 612', balance: 145230, sss_balance: 12450 }

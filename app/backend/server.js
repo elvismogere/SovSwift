@@ -20,7 +20,7 @@ app.get('/', (req, res) => {
 });
 // Mock user data
 const users = [
-    { id: 1, name: 'Elvis Mogere', phone: '0715 123 612', balance: 145230, sss_balance: 12450 }
+    { id: 1, name: 'Elvis Mogere', phone: '07XX XXX XXX', balance: 145230, sss_balance: 12450 }
 ];
 
 const transactions = [];

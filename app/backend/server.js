@@ -5,6 +5,16 @@ const port = 3000;
 
 app.use(cors());
 app.use(express.json());
+
+// Mock user data (demo only)
+const users = [
+    { id: 1, name: 'Elvis Mogere', phone: '07XX XXX XXX', balance: 145230, sss_balance: 12450 }
+];
+
+// Mock transactions log
+const transactions = [];
+
+// ROOT ROUTE - Welcome message
 app.get('/', (req, res) => {
     res.json({ 
         message: 'Welcome to SovSwift API',
@@ -18,14 +28,8 @@ app.get('/', (req, res) => {
         version: '1.0.0'
     });
 });
-// Mock user data
-const users = [
-    { id: 1, name: 'Elvis Mogere', phone: '07XX XXX XXX', balance: 145230, sss_balance: 12450 }
-];
 
-const transactions = [];
-
-// Health check
+// HEALTH CHECK
 app.get('/api/health', (req, res) => {
     res.json({ 
         status: 'SovSwift API is running!', 
@@ -34,7 +38,7 @@ app.get('/api/health', (req, res) => {
     });
 });
 
-// Get user
+// GET USER DETAILS
 app.get('/api/user/:phone', (req, res) => {
     const user = users.find(u => u.phone === req.params.phone);
     if (user) {
@@ -44,7 +48,7 @@ app.get('/api/user/:phone', (req, res) => {
     }
 });
 
-// Send payment
+// SEND PAYMENT (DEMO ONLY - no real money)
 app.post('/api/send', (req, res) => {
     const { recipient, amount } = req.body;
     
@@ -58,7 +62,7 @@ app.post('/api/send', (req, res) => {
     const txId = 'TXN-' + Date.now().toString().slice(-8);
     const transaction = {
         id: txId,
-        from: '0715 123 612',
+        from: '07XX XXX XXX',
         to: recipient,
         amount: parseFloat(amount),
         fee: (parseFloat(amount) * 0.005).toFixed(2),
@@ -71,32 +75,25 @@ app.post('/api/send', (req, res) => {
     
     res.json({
         success: true,
-        message: 'Payment sent successfully!',
+        message: 'Payment sent successfully! (DEMO)',
         data: transaction,
         note: '🚨 DEMO MODE: No real money is being transferred.'
     });
 });
 
-// Get transaction history
-app.get('/api/transactions/:phone', (req, res) => {
-    const userTxs = transactions.filter(t => 
-        t.from === req.params.phone || t.to === req.params.phone
-    );
-    res.json({ success: true, data: userTxs });
-});
-
-// Get all transactions (for demo)
+// GET ALL TRANSACTIONS
 app.get('/api/transactions', (req, res) => {
     res.json({ success: true, data: transactions });
 });
 
+// START THE SERVER
 app.listen(port, () => {
     console.log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
     console.log('✅ SovSwift API is LIVE!');
     console.log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
     console.log(`📍 Local:    http://localhost:${port}`);
     console.log(`📊 Health:   http://localhost:${port}/api/health`);
-    console.log(`👤 User:     http://localhost:${port}/api/user/0715 123 612`);
+    console.log(`👤 User:     http://localhost:${port}/api/user/07XX%20XXX%20XXX`);
     console.log(`💸 Send:     POST http://localhost:${port}/api/send`);
     console.log(`📋 TXs:      http://localhost:${port}/api/transactions`);
     console.log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
